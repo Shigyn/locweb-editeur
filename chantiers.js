@@ -148,6 +148,7 @@ function carteChantier(client, ligne, { surSuppression }) {
 }
 
 export function sectionChantiers(client, realisations) {
+  const CREATIONS = /couture/i.test(client.metier || '');
   const liste = h('div.chantier-liste');
   let lignes = [...realisations];
 
@@ -185,13 +186,13 @@ export function sectionChantiers(client, realisations) {
         ajouter.disabled = false;
       }
     },
-  }, 'Ajouter un chantier');
+  }, CREATIONS ? 'Ajouter une photo' : 'Ajouter un chantier');
 
   dessiner();
 
   return h('div.section',
     h('div.section-tete',
-      h('h2', 'Chantiers'),
-      h('p.section-desc', 'Vos réalisations, en photo avant et après.')),
+      h('h2', CREATIONS ? 'Mes créations' : 'Chantiers'),
+      h('p.section-desc', CREATIONS ? 'Vos photos, dans la galerie du site. Mettez-les dans le champ « Après » ; « Avant » ne sert pas.' : 'Vos réalisations, en photo avant et après.')),
     h('div.section-corps', liste, h('div.chantier-actions', ajouter)));
 }

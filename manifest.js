@@ -3,6 +3,30 @@
 // (libellé = la clé technique, groupe = "Autres"). Un client sans manifeste défini
 // fonctionne donc normalement, juste avec un affichage moins soigné.
 export const MANIFEST = {
+  // Créa de Chris
+  cdc_hero_titre: { label: 'Titre — première ligne', groupe: 'Hero' },
+  cdc_hero_accent: { label: 'Titre — deuxième ligne', groupe: 'Hero' },
+  cdc_hero_chapo: { label: 'Texte sous le titre', groupe: 'Hero' },
+  cdc_photo_hero: { label: 'Grande photo du haut', groupe: 'Hero' },
+  cdc_articles_chapo: { label: 'Texte au-dessus des articles', groupe: 'Offre' },
+  cdc_photo_groupe_1: { label: 'Photo — Les indispensables', groupe: 'Offre' },
+  cdc_photo_groupe_2: { label: 'Photo — Idées cadeaux', groupe: 'Offre' },
+  cdc_photo_groupe_3: { label: 'Photo — Pratique au quotidien', groupe: 'Offre' },
+  cdc_photo_groupe_4: { label: 'Photo — Dodo et crèche', groupe: 'Offre' },
+  cdc_photo_groupe_5: { label: 'Photo — Gilet du berger', groupe: 'Offre' },
+  cdc_photo_groupe_6: { label: 'Photo — Noël et sacs', groupe: 'Offre' },
+  cdc_photo_atelier: { label: 'Photo — Retouches et sur mesure', groupe: 'Services' },
+  cdc_chris_texte_1: { label: 'Qui suis-je — premier paragraphe', groupe: 'À propos' },
+  cdc_chris_texte_2: { label: 'Qui suis-je — deuxième paragraphe', groupe: 'À propos' },
+  cdc_photo_chris: { label: 'Qui suis-je — photo', groupe: 'À propos' },
+  cdc_contact_texte: { label: 'Texte de la partie Me joindre', groupe: 'Footer' },
+  cdc_marche_1_quand: { label: 'Marché 1 — quand', groupe: 'Marchés' },
+  cdc_marche_1_ou: { label: 'Marché 1 — où', groupe: 'Marchés' },
+  cdc_marche_2_quand: { label: 'Marché 2 — quand', groupe: 'Marchés' },
+  cdc_marche_2_ou: { label: 'Marché 2 — où', groupe: 'Marchés' },
+  cdc_marche_3_quand: { label: 'Marché 3 — quand (vide = caché)', groupe: 'Marchés' },
+  cdc_marche_3_ou: { label: 'Marché 3 — où', groupe: 'Marchés' },
+
   hero_titre_ligne1: { label: 'Titre principal — ligne 1', groupe: 'Hero' },
   hero_titre_accent: { label: 'Titre principal — accroche', groupe: 'Hero' },
   hero_sous_titre: { label: 'Sous-titre', groupe: 'Hero' },
@@ -481,5 +505,5 @@ export const MANIFEST = {
 
 export const GROUP_ORDER = [
   'Hero', 'Services', 'À propos', 'Engagement', 'Expertise', 'Preuve sociale',
-  'Offre', 'FAQ', 'Horaires', 'Footer', 'Autres'
+  'Offre', 'Marchés', 'FAQ', 'Horaires', 'Footer', 'Autres'
 ];

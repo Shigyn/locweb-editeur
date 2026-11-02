@@ -7,7 +7,7 @@
 import { h, vider, differer, souffler, certain, depuis, prettifyKey } from './outils.js';
 import * as D from './donnees.js';
 import { sectionChantiers } from './chantiers.js';
-import { MANIFEST, GROUP_ORDER } from './manifest.js?v=9';
+import { MANIFEST, GROUP_ORDER } from './manifest.js?v=10';
 
 /* Ce que le client peut modifier depend de sa formule :
      aucun     — rien, tout passe par LocWeb ;
@@ -400,7 +400,8 @@ function sectionProduits(client, produits, secteur) {
        clique sur << Ajouter >> et ne voit rien se passer. */
     ouverts.add('Sans catégorie');
     dessiner();
-    await D.syncProduitStripe(p.id);
+    // Un site vitrine n'encaisse rien : pas de produit a creer chez Stripe.
+    if (client.formule !== 'vitrine') await D.syncProduitStripe(p.id);
   } }, secteur === 'restaurateur' ? '+ Ajouter un plat' : '+ Ajouter un produit'));
 
   return h('div.section',
@@ -432,7 +433,7 @@ function carteProduit(client, p, surSuppression, surRegroupement) {
     try { await D.majProduit(p.id, { [field]: valeur }); } catch { souffler('Enregistrement impossible.', 'alerte'); return; }
     p[field] = valeur;
     souffler('Enregistré.', 'bien');
-    if (CHAMPS_SYNC_STRIPE.includes(field)) await D.syncProduitStripe(p.id);
+    if (client.formule !== 'vitrine' && CHAMPS_SYNC_STRIPE.includes(field)) await D.syncProduitStripe(p.id);
   }
 
   nom.addEventListener('change', () => sauver('nom', nom.value));

@@ -4,6 +4,13 @@
 // fonctionne donc normalement, juste avec un affichage moins soigné.
 export const MANIFEST = {
   // Créa de Chris
+  cdc_horaires_lundi: { label: 'Lundi', groupe: 'Horaires' },
+  cdc_horaires_mardi: { label: 'Mardi', groupe: 'Horaires' },
+  cdc_horaires_mercredi: { label: 'Mercredi', groupe: 'Horaires' },
+  cdc_horaires_jeudi: { label: 'Jeudi', groupe: 'Horaires' },
+  cdc_horaires_vendredi: { label: 'Vendredi', groupe: 'Horaires' },
+  cdc_horaires_samedi: { label: 'Samedi', groupe: 'Horaires' },
+  cdc_horaires_dimanche: { label: 'Dimanche', groupe: 'Horaires' },
   cdc_hero_titre: { label: 'Titre — première ligne', groupe: 'Hero' },
   cdc_hero_accent: { label: 'Titre — deuxième ligne', groupe: 'Hero' },
   cdc_hero_chapo: { label: 'Texte sous le titre', groupe: 'Hero' },

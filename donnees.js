@@ -202,8 +202,20 @@ export async function supprimerProduit(id) {
 }
 
 export async function uploaderImage(clientId, file) {
-  const path = `${clientId}/${Date.now()}_${file.name}`;
-  const { error } = await sb.storage.from('site-images').upload(path, file, { upsert: true });
+  // Audit SEO du 08/12 : chez KSM, chaque photo de plat envoyee d'un iPhone
+  // pesait 2,5 Mo (PNG 3000 px), soit ~90 Mo pour charger la carte. Au-dela
+  // de 400 Ko on reduit donc comme les photos de chantier (1600 px, JPEG).
+  // Les petits fichiers (logos, PNG transparents) partent tels quels.
+  let envoi = file, nom = file.name;
+  if (file.size > 400 * 1024 && /^image\/(jpeg|png|webp|heic|heif)$/i.test(file.type)) {
+    try {
+      const { reduireImage } = await import('./photos.js');
+      envoi = await reduireImage(file);
+      nom = file.name.replace(/\.[^.]*$/, '') + '.jpg';
+    } catch { envoi = file; nom = file.name; }
+  }
+  const path = `${clientId}/${Date.now()}_${nom}`;
+  const { error } = await sb.storage.from('site-images').upload(path, envoi, { upsert: true, contentType: envoi.type || undefined });
   if (error) throw error;
   return sb.storage.from('site-images').getPublicUrl(path).data.publicUrl;
 }
